@@ -11,40 +11,40 @@
 #### 配置Haraka
 1. 修改监听IP:port, 编辑config/smtp.ini
 
- >
-  listen=[::0]:25
+ >listen=[::0]:25
 2. 添加用户
 
  `echo "auth/flat_file" >> config/plugins`
   修改auth_flat_file.ini 
 
- >
-  [core] <br>
-  methods=LOGIN <br>
-  [users] <br>
-  matt=matt
+ >[core] <br>
+ methods=LOGIN <br>
+ [users] <br>
+ matt=matt <br>
  
 #### 启动Haraka
  `haraka -c /path/Haraka`
 #### 测试Haraka
-    import smtplib
-    from email.mime.text import MIMEText
+```python
+import smtplib
+from email.mime.text import MIMEText
 
-    def send_mail(from_addr, to_addr_list, subject, content):
-        msg = MIMEText(content, _subtype="plain", _charset="utf-8")
-        msg["Subject"] = subject
-        msg["From"] = from_addr
-        msg["To"] = ';'.join(to_addr_list)
+def send_mail(from_addr, to_addr_list, subject, content):
+    msg = MIMEText(content, _subtype="plain", _charset="utf-8")
+    msg["Subject"] = subject
+    msg["From"] = from_addr
+    msg["To"] = ';'.join(to_addr_list)
 
-    srv = smtplib.SMTP()
-    srv.set_debuglevel(1)
-    srv.connect("192.168.1.205")
-    srv.login("matt", "matt")
-    srv.sendmail(from_addr, to_addr_list, msg.as_string())
-    srv.quit()
+srv = smtplib.SMTP()
+srv.set_debuglevel(1)
+srv.connect("192.168.1.205")
+srv.login("matt", "matt")
+srv.sendmail(from_addr, to_addr_list, msg.as_string())
+srv.quit()
     
-    if __name__ == '__main__':
-        send_mail("xxx@xxx.xxx", ["xxx@xxx.xxx"], "Test", "Test Email and Noreply.")
+if __name__ == '__main__':
+    send_mail("xxx@xxx.xxx", ["xxx@xxx.xxx"], "Test", "Test Email and Noreply.")
+```
 ### Reference
 * https://github.com/haraka/Haraka
 
