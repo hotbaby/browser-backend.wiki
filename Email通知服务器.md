@@ -43,8 +43,8 @@
     srv.sendmail(from_addr, to_addr_list, msg.as_string())
     srv.quit()
     
-if __name__ == '__main__':
-    send_mail("yy_meng@people2000.net", ["mengyy_linux@163.com"], "Test", "Test Email and Noreply.")
+    if __name__ == '__main__':
+        send_mail("xxx@xxx.xxx", ["xxx@xxx.xxx"], "Test", "Test Email and Noreply.")
 ### Reference
 * https://github.com/haraka/Haraka
 
