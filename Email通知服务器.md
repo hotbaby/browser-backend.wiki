@@ -9,10 +9,10 @@
 #### 初始化（实例化）Haraka
  `haraka -i /path/Haraka`
 #### 配置Haraka
-1. 修改监听IP:port
+1. 修改监听IP:port, 编辑config/smtp.ini
 
-  编辑config/smtp.ini，
- >listen=[::0]:25
+ >
+  listen=[::0]:25
 2. 添加用户
 
  `echo "auth/flat_file" >> config/plugins`
