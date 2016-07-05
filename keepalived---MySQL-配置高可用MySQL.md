@@ -13,10 +13,17 @@
 
 ###搭建环境
 ####安装keepalived
-`apt-get install keepalived`
-####配置keepalived
-`vim /etc/keepalived/keepalived.conf`
+操作系统： Ubuntu 14.04
+
 >
+`apt-get install keepalived`
+
+####配置keepalived
+MySQL Master节点keepalived配置
+`vim /etc/keepalived/keepalived.conf`
+
+>
+```tex
 global_defs
 {
     notification_email {
@@ -26,10 +33,44 @@ global_defs
     notification_email_from admin@example.com
     smtp_server 127.0.0.1
     stmp_connect_timeout 30
-    router_id lnmp_node1
+    router_id mysql_node
 }
+vrrp_instance mysql {
+    state MASTER
+    interface eth0
+    virtual_router_id 100
+    priority 100
+    advert_int 5
+    track_interface {
+        eth0
+    }
+    authentication {
+        auth_type PASS
+        auth_pass 123456
+    }
+    virtual_ipaddress {
+        192.168.1.220
+    }
+}
+```
 
-vrrp_instance lnmp {
+MySQL Backup节点keepalived配置
+`vim /etc/keepalived/keepalived.conf`
+
+>
+```tex
+global_defs
+{
+    notification_email {
+        admin@example.com
+        admin@ywlm.net
+    }
+    notification_email_from admin@example.com
+    smtp_server 127.0.0.1
+    stmp_connect_timeout 30
+    router_id mysql_node
+}
+vrrp_instance mysql {
     state MASTER
     interface eth0
     virtual_router_id 100
@@ -38,15 +79,21 @@ vrrp_instance lnmp {
     track_interface {
         eth0
     }
-
     authentication {
         auth_type PASS
         auth_pass 123456
     }
-
     virtual_ipaddress {
         192.168.1.220
     }
 }
+```
 
 ###测试环境
+分别启动Master, Backup节点的keepalived
+>
+`/etc/init.d/keepalived start`
+
+场景1：ping Virtual IP， 能够ping通  
+场景2：shutdown Master节点的keeplived(或直接关机)，ping Virtual IP，能够ping通，如果能够ping通，`arp -n`查看virtual IP对应的MAC地址  
+场景3： 启动Master节点的keepalived，ping virtual IP，能够ping通过，如果能ping通，`arp -n` 查看virtual IP对应的MAC地址  
