@@ -5,12 +5,12 @@
 * [keepalived 双机热备HA实践](http://bbs.nanjimao.com/thread-855-1-1.html)
 
 ## MySQL双主服务器
-
+TODO 
 ## keepalived双机热备
 ###应用场景
 数据库作为数据的载体，存储了后端所有的数据，数据库服务器宕机会导致所有整个后端服务的不可用。因此，对于构建高可用的数据存储服务对于后端架构至关重要。本文档描述了如何通过MySQL+keepalived构建高可用的关系型数据存储服务。
 ###网络拓扑
-
+TODO
 ###搭建环境
 ####安装keepalived
 操作系统： Ubuntu 14.04
